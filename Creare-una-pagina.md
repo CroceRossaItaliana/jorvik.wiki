@@ -5,9 +5,9 @@ Questa pagina vuole servire come spunto sul come creare una pagina in `jorvik`.
   * Preferire `normativa_privacy` a `normativaPrivacy`
 3. Creare la funzione in `<modulo>/viste.py`
 4. "Decorare" la nuova funzione con uno dei tre seguenti:
-  * `@pagina_pubblica` per le pagine per utenti registrati e non registrati
+  * `@pagina_pubblica` per le pagine per utenti registrati e non registrati. `def funzione(request, me=None)`
   * `@pagina_anonima` per le pagine per utenti non registrati
-  * `@pagina_privata` per le pagine per utenti registrati
+  * `@pagina_privata` per le pagine per utenti registrati `def funzione(request, me)`
 5. Assicurarsi che la funzione restituisca in uno dei seguenti formati accettati:
   * `return 'base_normativa_privacy.html'` (solo template)
   * `return 'base_normativa_privacy.html', { x: 42, y: 'Yeah!' }` (template con dati)
