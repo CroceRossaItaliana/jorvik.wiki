@@ -17,6 +17,8 @@ Il contenuto deve essere come segue:
 {% endblock %}
 ```
 
+Notasi che in questo esempio, `{% extends 'email.html' %}` vuol dire che il modello eredita i contenuti (es. header e footer) da `email.html`.
+
 ## 2. Inviare la e-mail da una vista ##
 
 Il metodo piu' rapido e' quello di usare uno dei due metodi scorciatoia:
