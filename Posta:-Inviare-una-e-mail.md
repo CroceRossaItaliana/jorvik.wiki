@@ -49,7 +49,7 @@ Messaggio.costruisci_e_invia(
     esempio="La mia variabile",
     persona=Persona.objects.get(codice_fiscale='XYZ'),
   },
-  mittente=request.user,  # request.user per l'utente attuale, un oggetto Persona o None per notifica di sistema.
+  mittente=request.user.persona,  # request.user.persona=utente attuale, qualunque Persona o None per notifica di sistema.
   destinatari=[
     Persona.objects.get(codice_fiscale='ABC'),
     Persona.objects.get(codice_fiscale='DEF')
