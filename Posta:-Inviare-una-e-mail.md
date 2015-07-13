@@ -8,12 +8,12 @@ Il contenuto deve essere come segue:
 {% extends 'email.html' %}
 
 {% block corpo %}
-  <p>Qui il contenuto della e-mail.<p>
-  <p>Ci sono anche le variabili. Ad esempio, {{ esempio }}.</p>
-  <p>Ancora meglio, si possono passare oggetti. Ad esempio, passando una persona, posso:</p>
-  <p>Nome completo: {{ persona.nome_completo }}.</p>
-  <p>Solo cognome: {{ persona.cognome }}.</p>
-  <p>Data di nascita: {{ persona.data_nascita }}.</p>
+    <p>Qui il contenuto della e-mail.<p>
+    <p>Ci sono anche le variabili. Ad esempio, {{ esempio }}.</p>
+    <p>Ancora meglio, si possono passare oggetti. Ad esempio, passando una persona, posso:</p>
+    <p>Nome completo: {{ persona.nome_completo }}.</p>
+    <p>Solo cognome: {{ persona.cognome }}.</p>
+    <p>Data di nascita: {{ persona.data_nascita }}.</p>
 {% endblock %}
 ```
 
@@ -43,17 +43,17 @@ Seguono degli esempi di utilizzo.
 
 ```python
 Messaggio.costruisci_e_invia(
-  oggetto="Oggetto del messaggio",
-  modello="email_attivita_partecipazione_concessa.html",
-  corpo={
-    esempio="La mia variabile",
-    persona=Persona.objects.get(codice_fiscale='XYZ'),
-  },
-  mittente=request.user.persona,  # request.user.persona=utente attuale, qualunque Persona o None per notifica di sistema.
-  destinatari=[
-    Persona.objects.get(codice_fiscale='ABC'),
-    Persona.objects.get(codice_fiscale='DEF')
-  ]
+    oggetto="Oggetto del messaggio",
+    modello="email_attivita_partecipazione_concessa.html",
+    corpo={
+        esempio="La mia variabile",
+        persona=Persona.objects.get(codice_fiscale='XYZ'),
+    },
+    mittente=request.user.persona,  # request.user.persona=utente attuale, qualunque Persona o None per notifica di sistema.
+    destinatari=[
+        Persona.objects.get(codice_fiscale='ABC'),
+        Persona.objects.get(codice_fiscale='DEF')
+    ]
 )
 ```
 
@@ -66,13 +66,13 @@ presidente = Persona.objects.get(codice_fiscale='AXD')
 comitato = Sede.objects.get(id=123)
 
 Messaggio.costruisci_e_accoda(
-  oggetto="Oggetto del messaggio di massa",
-  modello="email_attivita_partecipazione_concessa.html",
-  corpo={
-    "esempio": "La mia variabile",
-    "persona": Persona.objects.get(codice_fiscale='XYZ'),
-  },
-  mittente=presidente,
-  destinatari=comitato.membri_attuali()
+    oggetto="Oggetto del messaggio di massa",
+    modello="email_attivita_partecipazione_concessa.html",
+    corpo={
+        "esempio": "La mia variabile",
+        "persona": Persona.objects.get(codice_fiscale='XYZ'),
+    },
+    mittente=presidente,
+    destinatari=comitato.membri_attuali()
 )
 ```
