@@ -69,8 +69,8 @@ Messaggio.costruisci_e_accoda(
   oggetto="Oggetto del messaggio di massa",
   modello="email_attivita_partecipazione_concessa.html",
   corpo={
-    esempio="La mia variabile",
-    persona=Persona.objects.get(codice_fiscale='XYZ'),
+    "esempio": "La mia variabile",
+    "persona": Persona.objects.get(codice_fiscale='XYZ'),
   },
   mittente=presidente,
   destinatari=comitato.membri_attuali()
