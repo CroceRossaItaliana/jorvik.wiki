@@ -46,8 +46,8 @@ Messaggio.costruisci_e_invia(
     oggetto="Oggetto del messaggio",
     modello="email_attivita_partecipazione_concessa.html",
     corpo={
-        esempio="La mia variabile",
-        persona=Persona.objects.get(codice_fiscale='XYZ'),
+        "esempio": "La mia variabile",
+        "persona": Persona.objects.get(codice_fiscale='XYZ'),
     },
     mittente=request.user.persona,  # request.user.persona=utente attuale, qualunque Persona o None per notifica di sistema.
     destinatari=[
