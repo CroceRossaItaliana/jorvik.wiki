@@ -1,9 +1,8 @@
 Questa pagina serve per illustrare il funzionamento della libreria `Zip` in Jorvik.
 
 
-## Classe ##
+## Classe `Zip` (da `base.files`) ##
 
-* Classe `Zip` (da `base.files`)
   * **Costruttore**. La classe `Zip` estende Allegato. Per scelta di progettazione, ogni Allegato deve essere associato ad un oggetto qualsiasi (un qualsiasi modello).
     * Se il file non ha motivo di permanere o non e' correlato a nessun oggetto, e' possibile associarlo all'utente che ha creato il file. es. `z = Zip(oggetto=me)`.
     * Se il file e' un allegato ad un oggetto, esempio un oggetto `Attivita` di nome `att`, si puo' usarere `z = Zip(oggetto=att)` per un allegato a una attivita'. Questo sara' automaticamente ottenibile da `att.allegati`.
