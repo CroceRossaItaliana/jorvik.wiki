@@ -14,10 +14,17 @@ In questa sezione sono documentati i Permessi che derivano da ogni delega.
 ## Permessi e Livelli di Accesso (aka. Espansione dei Permessi)
 
 In questa sezione sono documentati i vari Permessi e la relativa espansione in permessi.
-
+  
+  * **GESTIONE_SEDE** (QuerySet{Sede}) Permette la modifica dei dati di locazione, contatto e preferenze di una data Sede.
+    * **MODIFICA** per la sede Selezionata
+    * **MODIFICA** per tutte le Sedi sottostanti
   * **GESTIONE_SOCI** (QuerySet{Sede}) Permette la modifica dei membri direttamente annessi alle Sedi selezionate. Permette inoltre la lettura dei membri estesi presso le Sedi selezionate.
     * **MODIFICA** per tutti i membri attuali delle Sedi
     * **LETTURA** per tutti i membri estesi presso le Sedi
+  * **ELENCHI_SOCI** (QuerySet{Sede}) Permette la lettura degli Elenchi soci. Permette la lettura degli elenchi soci delle Sedi sottostanti.
+    * **LETTURA** per tutti i membri attuali delle Sedi
+    * **LETTURA** per tutti i membri estesi presso le Sedi
+    * **LETTURA** per tutti i membri estesi presso le Sedi sottostanti.
   * **GESTIONE_ATTIVITA_SEDE** (QuerySet{Sede})
     * **COMPLETO** per tutte le attivita' della sede
     * **LETTURA** per tutti i membri che partecipano alle attivita' della Sede
