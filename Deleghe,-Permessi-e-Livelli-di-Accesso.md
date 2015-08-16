@@ -28,6 +28,9 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
   * **GESTIONE_ATTIVITA_SEDE** (QuerySet{Sede})
     * **COMPLETO** per tutte le attivita' della sede
     * **LETTURA** per tutti i membri che partecipano alle attivita' della Sede
+  * **GESTIONE_ATTIVITA_AREA** (QuerySet{Sede})
+    * **COMPLETO** per tutte le attivita' dell'Area
+    * **LETTURA** per tutti i membri che partecipano alle attivita' dell'Area
   * **GESTIONE_ATTIVITA** (QuerySet{Attivita})
     * **MODIFICA** per l'attivita' selezionata
     * **LETTURA** per tutti i membri che hanno partecipazioni, confermate o meno, alla attivita' selezionata
