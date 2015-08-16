@@ -3,13 +3,13 @@
 In questa sezione sono documentati i Permessi che derivano da ogni delega.
 
 * **PRESIDENTE** (Sede)
-  * GESTIONE_SOCI per tutti i membri della Sede
-  * GESTIONE_ATTIVITA_SEDE per la Sede
-  * GESTIONE_CORSI_SEDE per la Sede
+  * **GESTIONE_SOCI** per tutti i membri della Sede
+  * **GESTIONE_ATTIVITA_SEDE** per la Sede
+  * **GESTIONE_CORSI_SEDE** per la Sede
 * **UFFICIO_SOCI** (Sede)
-  * GESTIONE_SOCI per tutti i membri della Sede
+  * **GESTIONE_SOCI** per tutti i membri della Sede
 * **REFERENTE_ATTIVITA** (Attivita)
-  * GESTIONE_ATTIVITA per l'Attivita
+  * **GESTIONE_ATTIVITA** per l'Attivita
 
 ## Permessi e Livelli di Accesso (aka. Espansione dei Permessi)
 
