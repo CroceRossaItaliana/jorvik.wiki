@@ -101,7 +101,7 @@ def us_elenchi(request, me):
 E' possibile passare un elenco (lista o tupla) di valori al parametro `permessi` del decoratore `@pagina_privata`. In questo caso, **tutti** i permessi devono essere posseduti dall'utente al fine di poter accedere alla pagina.
 
 Es.:
-```
+```python
 @pagina_privata(permessi=(ELENCHI_SOCI, GESTIONE_COMITATO))
 def presidente_info_comitato(request, me):
 
