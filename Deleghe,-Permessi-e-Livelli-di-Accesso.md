@@ -40,7 +40,7 @@ In questa sezione sono documentati i Permessi che derivano da ogni delega.
 
 ## Permessi e Livelli di Accesso (aka. Espansione dei Permessi)
 
-In questa sezione sono documentati i vari Permessi e la relativa espansione in permessi.
+In questa sezione sono documentati i vari Permessi e la relativa espansione in Livelli di Accesso.
   
   * **GESTIONE_SEDE** (QuerySet{Sede}) Permette la modifica dei dati di locazione, contatto e preferenze di una data Sede.
     * **MODIFICA** per la sede Selezionata
@@ -69,6 +69,9 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
     * **MODIFICA** per il Corso selezionato
     * **MODIFICA** per tutti gli Aspiranti iscritti al Corso selezionato
     * **LETTURA** per tutti i Soci iscritti al Corso selezionato
+
+
+***
 
 
 # Sicurezza e Protezione (Pagine e Contenuti)
@@ -287,6 +290,8 @@ def us_scheda_socio(request, me):
   return 'us_scheda_socio.html', contesto
 ```
 
+
+***
 
 # Guide creazine Deleghe e Permessi
 
