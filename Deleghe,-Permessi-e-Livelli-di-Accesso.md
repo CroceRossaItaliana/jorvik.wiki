@@ -79,6 +79,12 @@ Questa sezione contiene importanti informazioni relative ai metodi di protezione
 
 ### Permesso di Accesso (Protezione Pagine)
 
+I nuovi metodi per la protezione delle pagine, basate sui **permessi**, vanno a sostituire i vecchi metodi di Gaia, basate sulle **deleghe**, similari a:
+```php
+paginaApp(APP_PRESIDENTE);
+paginaAPP([APP_PRESIDENTE, APP_UFFICIOSOCI]);
+```
+
 Le pagine private, protette con il decoratore
 ```python
 @pagina_privata
@@ -190,6 +196,13 @@ def us_elenchi(request, me):
 ## Livelli di Accesso (Protezione dei Contenuti)
 
 I livelli di accesso possono essere utilizzati per controllare, per un singolo oggetto, se si hanno i permessi o meno di effettuare delle determinate operazioni (es. lettura, modifica, eliminazione).
+
+Questo va a sosituzione dei vecchi metodi inconsistenti, in Gaia, sui modelli:
+```php
+$me->puoModificare($attivita);
+$attivita->modificabileDa($me);
+$oggetto->modificabileDa($me);
+```
 
 ### Controllo Livello di Accesso minimo
 
