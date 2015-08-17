@@ -62,7 +62,209 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
     * **LETTURA** per tutti i Soci iscritti al Corso selezionato
 
 
-# Creare una nuova Delega (ie. Ruolo)
+# Sicurezza e Protezione (Pagine e Contenuti)
+
+Questa sezione contiene importanti informazioni relative ai metodi di protezione delle pagine, utilizzando il concetto dei **permessi** e **livelli di accesso** sopra elencati.
+
+## Permessi
+
+### Permesso di Accesso (Protezione Pagine)
+
+Le pagine private, protette con il decoratore
+```python
+@pagina_privata
+````
+possono utilizzare il parametro `permessi=` per indicare un permesso che deve essere posseduto per accedere alla pagina.
+
+Es.:
+```python
+@pagina_privata(permessi=ELENCHI_SOCI)
+def us_elenchi(request, me):
+
+  contesto = {
+    msg: me.nome_completo + " ha i permessi di elenco soci"
+  }
+  return 'us_elenchi.html', contesto
+````
+
+#### Permessi multipli
+
+E' possibile passare un elenco (lista o tupla) di valori al parametro `permessi` del decoratore `@pagina_privata`. In questo caso, **tutti** i permessi devono essere posseduti dall'utente al fine di poter accedere alla pagina.
+
+Es.:
+```
+@pagina_privata(permessi=(ELENCHI_SOCI, GESTIONE_COMITATO))
+def presidente_info_comitato(request, me):
+
+  contesto = {
+    msg: me.nome_completo + " ha i permessi di elenco soci, e anche di gestione comitato"
+  }
+  return 'presidente_info_comitato.html', contesto
+````
+
+### Controllo Permessi post-accesso
+
+Se per qualsiasi motivo si vuole controllare se l'utente ha dei permessi, ad esempio per visualizzare o meno dei pulsanti, e' possibile effettuare il controllo utilizzando la funzione:
+
+* **Persona.ha_permesso** (permesso, *al_giorno=date.today()*)
+  * **permesso** e' il permesso che si vuole controllare. Vedi l'elenco in questa pagina.
+  * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+
+Es.:
+
+```python
+@pagina_privata(permessi=ELENCHI_SOCI)
+def us_elenchi(request, me):
+  
+  pulsante_link = "/fai-qualcosa-come-ufficio-soci/"
+  
+  if me.ha_permesso(GESTIONE_COMITATO):
+    pulsante_link = "/fai-qualcosa-come-presidente/"
+
+  contesto = {
+    pulsante_testo: "Fai qualcosa",
+    pulsante_link: pulsante_link
+  }
+  return 'us_elenchi.html', contesto
+```
+
+### Ottenere Oggetti sui quali si ha Permesso
+
+In varie situazioni si può desiderare ottenere un elenco di oggetti sui quali si ha permesso di agire. Ad esempio, nell'ambito dell'Ufficio Soci, è possibile desiderare di recuperare l'elenco delle Sedi (Comitati) per i quali si ha permesso di ELENCHI_SOCI.
+
+Questo è permesso dalla funzione:
+
+* **Persona.oggetti_permesso** (permesso, *al_giorno=date.today()*)
+  * Argomenti
+    * **permesso** e' il permesso che si vuole controllare. Vedi l'elenco in questa pagina.
+    * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+  * La funzione ritorna un QuerySet, pronto all'elaborazione, che contiene tutti gli oggetti per i quali la persona possiede il permesso specificato.
+
+Es.:
+```python
+@pagina_privata(permessi=ELENCHI_SOCI)
+def us_elenchi(request, me):
+  
+  sedi = me.oggetti_permesso(ELENCHI_SOCI)
+  contesto = {
+    sedi: sedi
+  }
+  return 'us_elenchi.html', contesto
+```
+```html
+{% extends 'base_vuota.html` %}
+
+{% block pagina_principale %}
+
+<h2>Elenco delle Sedi</h2>
+<p>Clicca su una Sede per visionare l'elenco dei Membri.</p>
+<ul>
+
+  {% for sede in sedi %}
+    <li>
+      {{ sede.nome_completo }}
+      <a href="/us/elenchi/{{ sede.pk }}/">
+        Vedi elenco
+      </a>
+    </li>
+
+  {% empty %}
+    <li>Nessuna sede.</li>
+
+  {% endfor %}
+
+</ul>
+
+{% endblock %}
+```
+
+## Livelli di Accesso (Protezione dei Contenuti)
+
+I livelli di accesso possono essere utilizzati per controllare, per un singolo oggetto, se si hanno i permessi o meno di effettuare delle determinate operazioni (es. lettura, modifica, eliminazione).
+
+### Controllo Livello di Accesso minimo
+
+Un controllo binario rapido puo' essere fatto per verificare che un utente abbia un livello minimo di permessi su di un determinato oggetto. Ad esempio, e' possibile verificare, in testa alla pagina che permette la modifica della scheda di un socio, che l'utente attuale disponga effettivamente dei permessi per la modifica dell'anagrafica.
+
+Questo puo' essere fatto con la funzione:
+* **Persona.permessi_almeno** (oggetto, minimo, *al_giorno=date.today()*)
+  * Argomenti
+    * **oggetto** e' l'oggetto per il quale si vogliono controllare i permessi,
+    * **minimo** e' il livello minimo che si intende testare, es. **MODIFICA**. Un intero, tra NESSUNO, LETTURA, MODIFICA, ..., COMPLETO.
+    * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+  * La funzione ritorna True se i permessi sono esistenti per l'oggetto e di livello pari ad almeno quanto specificato in **minimo**.
+    * **Nota bene**: Alcuni oggetti sono di natura pubblica, quindi sempre leggibili. Per controllare o modificare i livelli minimi per ogni tipologia di oggetto, fare riferimento al dizionario `PERMESSI_MINIMO` in `anagrafica/permessi/costanti.py`.
+
+
+Es.:
+
+```python
+@pagina_privata(permessi=GESTIONE_SOCI)
+def us_modifica_socio(request, me):
+  
+  socio = get_object_or_404(Persona, pk=request.GET['id'])
+  
+  # Controllo dei permessi
+  if not me.permessi_almeno(socio, MODIFICA):
+    return redirect(ERRORE_PERMESSI)
+
+  contesto = {
+    socio: socio
+  }
+  
+  return 'us_modifica_socio.html', contesto
+```
+
+### Ottenere Livello di Accesso su di un oggetto
+
+Se non si vuole fare un controllo binario, ma si vuole controllare esattamente che livello di accesso un utente abbia su un determinato contenuto, e' possibile utilizzare la funzione:
+
+* **Persona.permessi** (oggetto, minimo, *al_giorno=date.today()*)
+  * Argomenti
+    * **oggetto** e' l'oggetto per il quale si vogliono controllare i permessi,
+    * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+  * La funzione **ritorna un valore intero tra NESSUNO, LETTURA, MODIFICA, ..., COMPLETO**. Se il permesso non è esistente, viene ritornato il valore minimo per la categoria di oggetti. A scopo esemplificativo, i Commenti sono di natura pubblica, quindi passando un oggetto di tipo Commento per `oggetto`, non si otterrà mai un valore minore a LETTURA. 
+    * **Nota bene**, per controllare o modificare i livelli minimi per ogni tipologia di oggetto, fare riferimento al dizionario `PERMESSI_MINIMO` in `anagrafica/permessi/costanti.py`.
+    * **IMPORTANTE**, alcuni oggetti possono specificare le proprie costanti di livello. E' bene utilizzare sempre operatori non esatti (es. `>=` e `<=` quando si ha a che fare con i livelli di permessi).
+
+Es.:
+
+```python
+@pagina_privata(permessi=ELENCHI_SOCI)
+def us_scheda_socio(request, me):
+  
+  socio = get_object_or_404(Persona, pk=request.GET['id'])
+  
+  # Controllo dei permessi minimi
+  if not me.permessi_almeno(socio, LETTURA):
+    return redirect(ERRORE_PERMESSI)
+
+  # Controllo dei permessi aggiuntivi
+  permessi = me.permessi(socio)
+
+  posso_cancellare = False
+  posso_modificare = False
+
+  if permessi >= COMPLETO:
+    posso_cancellare = True
+    posso_modificare = True
+
+  if permessi >= MODIFICA:
+    posso_modificare = True
+  
+  contesto = {
+    socio: socio
+    posso_cancellare: posso_cancellare,
+    posso_modificare: posso_modificare
+  }
+
+  return 'us_scheda_socio.html', contesto
+```
+
+
+# Guide creazine Deleghe e Permessi
+
+## Creare una nuova Delega (ie. Ruolo)
 
   1. In `anagrafica/permessi/applicazioni.py`
     1. Creare una costante ed assegnarvi un valore di due caratteri, es. 
@@ -143,7 +345,7 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
     * Se adeguato, creare un test in `anagrafica/tests.py`.
 
 
-# Creare un nuovo Permesso
+## Creare un nuovo Permesso
 
 Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`) ed assegnarvi dei relativi livelli di permesso su degli oggetti in Jorvik.
 
