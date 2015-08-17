@@ -84,7 +84,7 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
         )
         ```
 
-  3. In `anagrafica/permessi/funzioni.py
+  3. In `anagrafica/permessi/funzioni.py`
     1. Creare una funzione che restituisca i permessi che scaturiscono dalla delega creata. Es.
 
         ```python
@@ -105,11 +105,12 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
       Notasi che:
         * La funzione deve aver nome di tipo `permessi_{nome_delega}` 
         * La funzione **accetta un solo parametro**. Questo è un oggetto del tipo specificato al punto (2).
-        * La funzione **ritorna una lista di tuple**, nel formato (LIVELLO, ELENCO OGGETTI).
-          * Il livello è una costante intera tra quelle dichiarate in `anagrafica/permessi/costanti.py`
-          * L'elenco degli oggetti sui quali è valido il permesso deve essere un oggetto QuerySet.
-            * Il tipo di modello del QuerySet deve essere concorde da quello aspettato dal Permesso, specificato in `PERMESSI_OGGETTI` all'interno di `anagrafica/permessi/costanti.py`
+        * La funzione **ritorna una lista di tuple**, nel formato `(Permesso, QuerySetOggetti)`.
+          * Il **Permesso** è una costante tra i permessi dichiarati in `anagrafica/permessi/costanti.py`
+          * Il **QuerySet** è l'elenco degli oggetti sui quali è valido il permesso.
+            * Il tipo di modello del QuerySet deve essere concorde da quello aspettato dal Permesso, specificato e verificabile in `PERMESSI_OGGETTI` all'interno di `anagrafica/permessi/costanti.py`
           * La lista deve essere elencata **in ordine** dal permesso più vasto a quello più restrittivo.
+        * Gli import dei modelli necessari deve essere fatto **internamente** alla funzione, piuttosto che in testa al file (per evitare referenze circolari).
         * **IMPORTANTE** La funzione **non deve effettuare operazioni sul database (hit)**, ma ritornare solo oggetti QuerySet che non sono ancora stati elaborati. Altrimenti, le performance dell'intero sistema potrebbero essere seriamente compromesse.
     2. Aggiungere la funzione a `PERMESSI_FUNZIONI` per la relativa Delega creata. Es.
 
@@ -120,5 +121,62 @@ In questa sezione sono documentati i vari Permessi e la relativa espansione in p
                                                        #  sopra creata, SENZA parantesi o argomenti. 
         )
         ```
-  4. Fatto. Verificarne il funzionamento. 
+  4. **Finito**. Verificarne il funzionamento. 
+    * Se adeguato, creare un test in `anagrafica/tests.py`.
+
+
+# Creare un nuovo Permesso
+
+Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`) ed assegnarvi dei relativi livelli di permesso su degli oggetti in Jorvik.
+
+  1. In `anagrafica/permessi/costanti.py`
+    1. Creare una costante di permesso ed assegnarvi lo stesso nome come stringa, per valore, es. 
+
+        ```python
+        ELENCHI_SOCI = "ELENCHI_SOCI"
+        ```
+
+    2. Aggiungere la tipologia di QuerySet di input per i permessi in `PERMESSI_OGGETTI`. Ad esempio, `ELENCHI_SOCI` agisce su un elenco di Sedi (Comitati) per i quali si hanno i permessi di gestire gli elenchi. Al contrario, `GESTIONE_ATTIVITA` agisce direttamente su un elenco di attività che si possono gestire.
+
+        ```python
+        PERMESSI_OGGETTI = (
+          ...,
+          # Notasi che il secondo parametro è una Stringa, pari al nome del modello assegnato,
+          #  piuttosto che una referenza al modello. Questo è voluto e necessario, al fine di
+          #  evitare referenze circolari (oh, python...).
+          (ELENCHI_SOCI,     'Sede')  
+        )
+        ```
+
+  2. In `anagrafica/permessi/espansioni.py`
+    1. Creare una funzione che restituisca i livelli di permesso che scaturiscono dal permesso creato. Es.
+
+        ```python
+        def espandi_elenchi_soci(qs_sedi, al_giorno=date.today()):
+            from anagrafica.models import Persona, Appartenenza, Sede
+            return [
+                # 1. Modifica su tutti i membri diretti delle Sedi sulle quali si ha il permesso
+                (MODIFICA,  Persona.objects.filter(Appartenenza.query_attuale(al_giorno=al_giorno, sede__in=qs_sedi, membro__in=Appartenenza.MEMBRO_DIRETTO).via("appartenenze"))),
+                # 2. Lettura su tutti i membri estesi delle Sedi sulle quali si ha il permesso
+                (LETTURA,  Persona.objects.filter(Appartenenza.query_attuale(al_giorno=al_giorno, sede__in=qs_sedi, membro__in=Appartenenza.MEMBRO_ESTESO).via("appartenenze"))),
+                # 3. Lettura su tutti i membri delle Sedi figlie di quelle sulle quali si ha il permesso
+                (LETTURA,  Persona.objects.filter(Appartenenza.query_attuale(al_giorno=al_giorno, sede__in=Sede.objects.get_queryset_descendants(qs_sedi, include_self=True)).via("appartenenze"))),
+            ]
+        ```
+
+      Notasi che:
+        * La funzione deve aver nome di tipo `espandi_{nome_permesso}` 
+        * La funzione **accetta esattamente due parametri**. 
+          * Il primo è il **QuerySet** contenente gli oggetti sui quali si ha il permesso. In questo esempio, è l'elenco delle Sedi per le quali si ha il permesso di ELENCO_SOCI. Questo parametro è un oggetto queryset del modello specificato al punto (1.2).
+          * Il secondo deve avere firma `al_giorno=date.today()` ed è relativo al momento in cui vengono controllati i permessi. 
+            * Se applicabile, gli elenchi degli oggetti devono essere ottenuti tenendo conto del momento della verifica dei permessi. 
+            * Se non applicabile, il parametro deve comunque essere mantenuto in firma, ma può essere non utilizzato nel corpo della funzione.
+        * La funzione **ritorna una lista di tuple**, nel formato `(Livello, QuerySetOggetti)`.
+          * Il **Livello** è una costante intera tra quelle dichiarate in `anagrafica/permessi/costanti.py` (es. LETTURA, ..., COMPLETO)
+          * Il **QuerySet** è l'elenco degli oggetti per i quali, al livello di permesso corrispondente, viene dato accesso dal permesso creato.
+            * Gli oggetti ritornati possono essere **DI QUALUNQUE TIPO**.
+          * La lista deve essere elencata **in ordine** dal livello più vasto (in termine di numeri di oggetti aspettati) a quello più restrittivo, per motivi di performance.
+        * Gli import dei modelli necessari deve essere fatto **internamente** alla funzione, piuttosto che in testa al file (per evitare referenze circolari).
+        * **IMPORTANTE** La funzione **non deve effettuare operazioni sul database (hit)**, ma ritornare solo oggetti QuerySet che non sono ancora stati elaborati. Altrimenti, le performance dell'intero sistema potrebbero essere seriamente compromesse.
+  3. **Finito**. Verificarne il funzionamento. 
     * Se adeguato, creare un test in `anagrafica/tests.py`.
