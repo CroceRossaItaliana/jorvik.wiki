@@ -1,3 +1,21 @@
+# Indice dei contenuti
+
+**E' estremamente importante tenere questo documento aggiornato.**
+
+* Elenco Costanti
+  * **[Deleghe e Permessi](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#deleghe-e-permessi)**
+  * **[Permessi e Livelli di Accesso](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#permessi-e-livelli-di-accesso-aka-espansione-dei-permessi)**
+* Guide alla creazione:
+  * **[Creare una nuova Delega (i.e. Ruolo)](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#creare-una-nuova-delega-ie-ruolo)**
+  * **[Creare un nuovo Permesso](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#creare-un-nuovo-permesso)**
+
+
+
+***
+
+
+# Elenco costanti
+
 ## Deleghe e Permessi
 
 In questa sezione sono documentati i Permessi che derivano da ogni delega.
