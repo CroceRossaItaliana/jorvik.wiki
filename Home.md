@@ -1,3 +1,10 @@
 Questo Wiki contiene una raccolta di documenti tecnici relativi allo sviluppo di Jorvik.
 
-Al momento non e' presente alcun indice. Usa la sidebar per navigare il wiki.
+## Indice dei contenuti
+
+**Usa la sidebar per navigare il wiki.**
+
+
+## Aiuto?
+
+Contattaci a **sviluppo@gaia.cri.it** per ulteriori informazioni.
