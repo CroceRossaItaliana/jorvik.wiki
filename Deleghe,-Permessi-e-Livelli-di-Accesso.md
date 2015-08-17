@@ -85,11 +85,13 @@ paginaApp(APP_PRESIDENTE);
 paginaAPP([APP_PRESIDENTE, APP_UFFICIOSOCI]);
 ```
 
-Le pagine private, protette con il decoratore
+In Jorvik, le pagine private, protette con il decoratore
 ```python
 @pagina_privata
 ````
 possono utilizzare il parametro `permessi=` per indicare un permesso che deve essere posseduto per accedere alla pagina.
+
+Se il permesso non è posseduto ed attuale, l'utente viene rediretto alla pagina **ERRORE_PERMESSI** (`/errore/permessi/`).
 
 Es.:
 ```python
@@ -122,8 +124,10 @@ def presidente_info_comitato(request, me):
 Se per qualsiasi motivo si vuole controllare se l'utente ha dei permessi, ad esempio per visualizzare o meno dei pulsanti, e' possibile effettuare il controllo utilizzando la funzione:
 
 * **Persona.ha_permesso** (permesso, *al_giorno=date.today()*)
-  * **permesso** e' il permesso che si vuole controllare. Vedi l'elenco in questa pagina.
-  * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+  * Argomenti  
+    * **permesso** è il permesso che si vuole controllare. Vedi l'elenco in testa a questa pagina.
+    * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
+  * La funzione ritorna **True** se il permesso è posseduto ed attuale, **False** altrimenti.
 
 Es.:
 
@@ -151,9 +155,9 @@ Questo è permesso dalla funzione:
 
 * **Persona.oggetti_permesso** (permesso, *al_giorno=date.today()*)
   * Argomenti
-    * **permesso** e' il permesso che si vuole controllare. Vedi l'elenco in questa pagina.
+    * **permesso** è il permesso che si vuole controllare. Vedi l'elenco in testa a questa pagina.
     * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
-  * La funzione ritorna un QuerySet, pronto all'elaborazione, che contiene tutti gli oggetti per i quali la persona possiede il permesso specificato.
+  * La funzione **ritorna un QuerySet**, pronto all'elaborazione, che contiene tutti gli oggetti per i quali la persona possiede il permesso specificato.
 
 Es.:
 ```python
@@ -214,7 +218,7 @@ Questo puo' essere fatto con la funzione:
     * **oggetto** e' l'oggetto per il quale si vogliono controllare i permessi,
     * **minimo** e' il livello minimo che si intende testare, es. **MODIFICA**. Un intero, tra NESSUNO, LETTURA, MODIFICA, ..., COMPLETO.
     * **al_giorno** (Opzionale) e' il giorno in cui si vuole controllare che la Persona abbia il permesso. Default e' oggi.
-  * La funzione ritorna True se i permessi sono esistenti per l'oggetto e di livello pari ad almeno quanto specificato in **minimo**.
+  * La funzione ritorna **True** se i permessi sono esistenti per l'oggetto e di livello pari ad almeno quanto specificato in `minimo`, **False** altrimenti.
     * **Nota bene**: Alcuni oggetti sono di natura pubblica, quindi sempre leggibili. Per controllare o modificare i livelli minimi per ogni tipologia di oggetto, fare riferimento al dizionario `PERMESSI_MINIMO` in `anagrafica/permessi/costanti.py`.
 
 
