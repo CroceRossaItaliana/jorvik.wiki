@@ -44,6 +44,8 @@ Il metodo ritorna:
 * Un **oggetto Locazione** nel caso in cui la ricerca dell'indirizzo abbia ritornato un risultato,
 * **None** se l'indirizzo non e' corretto.
 
+**NOTA BENE**: questo metodo effettua una chiamata API che puo' essere molto lenta. Nel caso migliore, le API forniscono da 5 richieste/s (gratis) a 10 richieste/s (a pagamento).
+
 ### Ricerca elementi vicini
 
 Il metodo
