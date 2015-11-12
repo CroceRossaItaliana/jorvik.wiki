@@ -11,3 +11,10 @@
     * [Archivi ZIP](https://github.com/CroceRossaItaliana/jorvik/wiki/File:-ZIP)
   * **[Posta/E-mail](https://github.com/CroceRossaItaliana/jorvik/wiki/Posta:-Inviare-una-e-mail)**
   * **[Locazione](https://github.com/CroceRossaItaliana/jorvik/wiki/Locazione)** (ex GeoEntita)
+  * **[Commenti](https://github.com/CroceRossaItaliana/jorvik/wiki/Commenti)**
+  * **[Mixin](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin)**
+    * [ConGeolocalizzazione](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConGeolocalizzazione)
+    * [ConCommenti](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConCommenti)
+    * [ConDelegati](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConDelegati)
+    * [ConMarcaTemporale](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConMarcaTemporale)
+    * [ConAllegati](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConAllegati)
