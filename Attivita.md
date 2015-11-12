@@ -17,7 +17,7 @@ Rappresenta una attività. Ognuna ha un elenco di turni, con data ed ora.
   * `stato`, stato attuale per la visibilità
     * `Attivita.VISIBILE` può essere elencata
     * `Attivita.BOZZA` non deve essere elencata
-    * `area`, l'area di riferimento, vedi [sotto](#Area)
+  * `area`, l'area di riferimento, vedi [sotto](#Area)
   * `descrizione`, un testo di descrizione per i volontari
 * Mixin
   * `ConGeolocalizzazione`, vedi [Locazione](Posizione)
