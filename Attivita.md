@@ -64,9 +64,9 @@ Rappresenta una richiesta di partecipazione.
   * `turno`, il turno di partecipazione, vedi [sopra](#Turno)
   * `persona`, il volontario che ha richiesto di partecipare [sopra](#Persona)
   * `stato`, stato della richiesta di partecipazione
-    * `RICHIESTA`
-    * `RITIRATA`
-    * `NON_PRESENTATO`
+    * `Partecipazione.RICHIESTA`
+    * `Partecipazione.RITIRATA`
+    * `Partecipazione.NON_PRESENTATO`
   * `stato`, stato della richiesta di partecipazione
 * Mixin
   * `ConDeleghe`, vedi [Deleghe](Deleghe,-Permessi-e-Livelli-di-Accesso#deleghe-e-permessi)
