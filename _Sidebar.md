@@ -5,6 +5,7 @@
   * **[Creare una pagina](https://github.com/CroceRossaItaliana/jorvik/wiki/Creare-una-pagina)**
     * **[Protezione Pagine](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#permesso-di-accesso-protezione-pagine)**
     * **[Protezione Contenuti](https://github.com/CroceRossaItaliana/jorvik/wiki/Deleghe,-Permessi-e-Livelli-di-Accesso#livelli-di-accesso-protezione-dei-contenuti)**
+  * **[Attivita](https://github.com/CroceRossaItaliana/jorvik/wiki/Attivita)**
 * Moduli di Gaia
   * **File**
     * [Archivi ZIP](https://github.com/CroceRossaItaliana/jorvik/wiki/File:-ZIP)
