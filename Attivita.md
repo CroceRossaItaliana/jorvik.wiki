@@ -17,7 +17,7 @@ Rappresenta una attività. Ognuna ha un elenco di turni, con data ed ora.
   * `stato`, stato attuale per la visibilità
     * `Attivita.VISIBILE` può essere elencata
     * `Attivita.BOZZA` non deve essere elencata
-    * `area`, l'area di riferimento, vedi [sotto](#Area)
+  * `area`, l'area di riferimento, vedi [sotto](#Area)
   * `descrizione`, un testo di descrizione per i volontari
 * Mixin
   * `ConGeolocalizzazione`, vedi [Locazione](Posizione)
@@ -64,9 +64,9 @@ Rappresenta una richiesta di partecipazione.
   * `turno`, il turno di partecipazione, vedi [sopra](#Turno)
   * `persona`, il volontario che ha richiesto di partecipare [sopra](#Persona)
   * `stato`, stato della richiesta di partecipazione
-    * `RICHIESTA`
-    * `RITIRATA`
-    * `NON_PRESENTATO`
+    * `Partecipazione.RICHIESTA`
+    * `Partecipazione.RITIRATA`
+    * `Partecipazione.NON_PRESENTATO`
   * `stato`, stato della richiesta di partecipazione
 * Mixin
   * `ConDeleghe`, vedi [Deleghe](Deleghe,-Permessi-e-Livelli-di-Accesso#deleghe-e-permessi)
