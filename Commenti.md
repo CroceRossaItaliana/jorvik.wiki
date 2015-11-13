@@ -42,8 +42,6 @@ Presenti n. {{ oggetto.commenti.count }} commenti.
 
 Per mostrare l'elenco di commenti, con il box per i commenti,
 ```html
-{% load social %}
-
 {% commenti <oggetto> <numero-commenti> [<altezza-massima>] %}
 ```
 dove
