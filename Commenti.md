@@ -42,14 +42,22 @@ Presenti n. {{ oggetto.commenti.count }} commenti.
 
 Per mostrare l'elenco di commenti, con il box per i commenti,
 ```html
-{% commenti <oggetto> <numero-commenti> %}
+{% load social %}
+
+{% commenti <oggetto> <numero-commenti> [<altezza-massima>] %}
 ```
 dove
 * `oggetto` e' l'oggetto con Mixin `ConCommenti` a cui sono associati i commenti,
 * `numero-commenti` e' il numero di commenti da mostrare in anteprima,
+* `altezza-massima` (opzionale) e' l'altezza massima del box commenti in px, oltre questa altezza il box viene mostrato con una barra di scorrimento
 
 esempio:
 
 ```html
-{% commenti attivita 20 %}
+<!-- 5 commenti -->
+{% commenti attivita 5 %}
+```
+```html
+<!-- 50 commenti, max. 300px con scrollbar -->
+{% commenti attivita 50 300 %}
 ```
