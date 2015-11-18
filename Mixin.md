@@ -68,4 +68,140 @@ Questo Mixin aggiunge la possibilità di aggiungere allegati.
 
 * Proprieta
   * `allegati` (`QuerySet<Allegato>`), elenco degli allegati al file
-  
+
+
+## ConAutorizzazioni
+
+Questo Mixin aggiunge la possibilità di aggiungere autorizzazioni. Questo Mixin viene usato dagli oggetti che rappresentano delle richieste che devono essere approvate da una o piu' persone.
+
+* Proprieta
+  * `confermata` (`bool`, sola lettura) controlla se le autorizzazioni sono state confermate o meno (NON USARE)
+
+
+### Chiedere autorizzazione
+
+Per richiedere autorizzazione, usare il metodo:
+```python
+ConAutorizzazioni.autorizzazione_richiedi(
+  richiedente,
+  destinatario=((RUOLO, OGGETTO), ...),
+  motivo_obbligatorio=true,
+)
+```
+
+Dove:
+  * **`richiedente`** e' una Persona che effettua la richiesta, che viene autorizzato,
+  * **`destinatario`** e' una tupla che contiene una o piu' tuple del tipo `(RUOLO, OGGETTO)`, che rappresentano i destinatari che possono accettare questa richiesta:
+    * **`RUOLO`** e' un tipo di delega, es: PRESIDENTE, REFERENTE,
+    * **`OGGETTO`** e' l'oggetto di destinazione, es: il comitato di presidenza o l'attivita di referenza.
+  * **`motivo_obbligatorio`** indica qualora sia necessario indicare una motivazione per negare questa autorizzazione.
+
+
+Esempio:
+```python
+Partecipazione.autorizzazione_richiedi(
+  richiedente=me,
+  destinatario=(PRESIDENTE, comitato),
+  motivo_obbligatorio=false,
+)
+```
+
+Qualora due figure possano accettare la stessa richiesta, indistintamente, si possono elencare i destinatari in questo modo:
+```python
+# Questa partecipazione deve essere autorizzata
+# dal presidente OPPURE dal REFERENTE
+Partecipazione.autorizzazione_richiedi(
+  richiedente=me,
+  destinatario=(
+    (PRESIDENTE, comitato),
+    (REFERENTE, attivita)
+  )
+  motivo_obbligatorio=false,
+)
+```
+
+Qualora siano obbligatorie due autorizzazioni da figure diverse, e' possibile chiamare piu' volte `autorizzazione_richiedi`, in questo modo:
+
+```python
+# Questa partecipazione deve essere autorizzata
+# SIA DA (1) CHE DA (2)
+
+# 1) dal presidente del mio comitato
+Partecipazione.autorizzazione_richiedi(
+  richiedente=me,
+  destinatario=(
+    (PRESIDENTE, comitato_mio),
+  )
+  motivo_obbligatorio=false,
+)
+
+# 2) dal presidente dell'altro comitato
+Partecipazione.autorizzazione_richiedi(
+  richiedente=me,
+  destinatario=(
+    (PRESIDENTE, comitato_mio),
+  )
+  motivo_obbligatorio=false,
+)
+```
+
+
+### Controllare esito autorizzazione
+
+Usare `ConAutorizzazioni.esito` per controllare l'esito della richiesta.
+
+L'esito puo' essere uno dei seguenti:
+* `ConAutorizzazioni.ESITO_OK`: **Tutte le autorizzazioni concesse**
+* `ConAutorizzazioni.ESITO_OK`: **Nessuna autorizzazione richiesta** (!)
+* `ConAutorizzazioni.ESITO_RITIRATA`: **Richiesta ritirata**
+* `ConAutorizzazioni.ESITO_PENDING`: **Richieste in attesa**
+* `ConAutorizzazioni.ESITO_NO`: **Una o piu' autt. non concesse**
+
+### Ritirare le richieste di aut.
+
+Chiamare il metodo:
+
+```python
+ConAutorizzazioni.autorizzazioni_ritira()
+```
+
+### Callback autorizzazione
+
+E' possibile sovrascrivere i seguenti metodi per eseguire azioni non appena l'esito della richiesta cambia.
+
+Seguono le firme delle funzioni.
+
+#### Tutte le autorizzazioni sono state approvate
+```python
+  def autorizzazione_concessa(self):
+    # Cosa fare in caso di autorizzazione concessa.
+
+    # es. prosegui pratica e informa volontario che la richiesta e' andata a buon fine.
+    pass
+```
+
+#### Autorizzazione negata
+```python
+  def autorizzazione_negata(self, motivo=none):
+    # Cosa fare in caso di autorizzazione negata.
+    # motivo puo' contenere la motivazione della negazione.
+
+    # es. informa il volontario che la sua richiesta non e' andata a buon fine.
+    pass
+```
+
+### Filtrare per stato
+
+Per trovare tutti gli oggetti sulla base dello stato dell'autorizzazione, si puo' usare il metodo:
+```python
+@classmethod
+ConAutorizzazioni.con_esito(
+  esito=ConAutorizzazioni.ESITO_OK
+)
+```
+
+es.:
+```python
+print "Sono state approvate %d richieste di partecipazione" % \
+  (Partecipazione.con_esito(Partecipazione.ESITO_OK).count(), )
+```
