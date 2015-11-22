@@ -173,8 +173,9 @@ Seguono le firme delle funzioni.
 
 #### Tutte le autorizzazioni sono state approvate
 ```python
-  def autorizzazione_concessa(self):
+  def autorizzazione_concessa(self, modulo=None):
     # Cosa fare in caso di autorizzazione concessa.
+    # Se specificato, modulo contiene una istanza di modulo validato.
 
     # es. prosegui pratica e informa volontario che la richiesta e' andata a buon fine.
     pass
@@ -182,7 +183,7 @@ Seguono le firme delle funzioni.
 
 #### Autorizzazione negata
 ```python
-  def autorizzazione_negata(self, motivo=none):
+  def autorizzazione_negata(self, motivo=None):
     # Cosa fare in caso di autorizzazione negata.
     # motivo puo' contenere la motivazione della negazione.
 
