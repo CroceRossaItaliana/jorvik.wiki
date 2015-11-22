@@ -18,3 +18,4 @@
     * [ConDelegati](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConDelegati)
     * [ConMarcaTemporale](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConMarcaTemporale)
     * [ConAllegati](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConAllegati)
+    * [ConAutorizzazioni](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConAutorizzazioni)
