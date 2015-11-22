@@ -91,9 +91,10 @@ ConAutorizzazioni.autorizzazione_richiedi(
 
 Dove:
   * **`richiedente`** e' una Persona che effettua la richiesta, che viene autorizzato,
-  * **`destinatario`** e' una tupla che contiene una o piu' tuple del tipo `(RUOLO, OGGETTO)`, che rappresentano i destinatari che possono accettare questa richiesta:
+  * **`destinatario`** e' una tupla che contiene una o piu' tuple del tipo `(RUOLO, OGGETTO, NOTIFICA)`, che rappresentano i destinatari che possono accettare questa richiesta:
     * **`RUOLO`** e' un tipo di delega, es: PRESIDENTE, REFERENTE,
     * **`OGGETTO`** e' l'oggetto di destinazione, es: il comitato di presidenza o l'attivita di referenza.
+    * **`NOTIFICA`** (opzionale) qualora inviare la richiesta via e-mail o meno. Uno tra `NOTIFICA_INVIA` e `NOTIFICA_NON_INVIARE`. Se non specificato, assunto `NOTIFICA_NON_INVIARE`,
   * **`motivo_obbligatorio`** indica qualora sia necessario indicare una motivazione per negare questa autorizzazione.
 
 
@@ -101,7 +102,7 @@ Esempio:
 ```python
 Partecipazione.autorizzazione_richiedi(
   richiedente=me,
-  destinatario=(PRESIDENTE, comitato),
+  destinatario=(PRESIDENTE, comitato, NOTIFICA_INVIA),
   motivo_obbligatorio=false,
 )
 ```
@@ -113,8 +114,8 @@ Qualora due figure possano accettare la stessa richiesta, indistintamente, si po
 Partecipazione.autorizzazione_richiedi(
   richiedente=me,
   destinatario=(
-    (PRESIDENTE, comitato),
-    (REFERENTE, attivita)
+    (PRESIDENTE, comitato, NOTIFICA_NON_INVIARE),
+    (REFERENTE, attivita, NOTIFICA_INVIA)
   )
   motivo_obbligatorio=false,
 )
@@ -130,7 +131,7 @@ Qualora siano obbligatorie due autorizzazioni da figure diverse, e' possibile ch
 Partecipazione.autorizzazione_richiedi(
   richiedente=me,
   destinatario=(
-    (PRESIDENTE, comitato_mio),
+    (PRESIDENTE, comitato_mio, NOTIFICA_INVIA),
   )
   motivo_obbligatorio=false,
 )
@@ -139,7 +140,7 @@ Partecipazione.autorizzazione_richiedi(
 Partecipazione.autorizzazione_richiedi(
   richiedente=me,
   destinatario=(
-    (PRESIDENTE, comitato_mio),
+    (PRESIDENTE, comitato_mio, NOTIFICA_INVIA),
   )
   motivo_obbligatorio=false,
 )
@@ -190,6 +191,35 @@ Seguono le firme delle funzioni.
     # es. informa il volontario che la sua richiesta non e' andata a buon fine.
     pass
 ```
+
+### Disabilitare notifiche e-mail
+Il comportamento standard del sistema di autorizzazione e' di mandare i seguenti messaggi di notifica, al richiedente:
+- Quando viene concessa una richiesta,
+- Quando viene negata una richiesta.
+E' possibile modificare il comportamento delle notifiche, globalmente o individualmente, sovrascrivendo gli attributi:
+```python
+  INVIA_NOTIFICHE = False  # Disattiva globalmente
+  
+  # ... oppure una sola tra ...
+  INVIA_NOTIFICHE_CONCESSA = False
+  INVIA_NOTIFICHE_NEGATA = False
+```
+
+### Campi aggiuntivi per concessione
+
+In alcuni casi, e' necessario richiedere la compilazione di alcuni campi aggiuntivi per permettere l'approvazione della richiesta. Ad esempio, per accettare una richiesta di estensione, e' necessario inserire numero e data di protocollo per la richiesta.
+
+E' possibile definire un modulo, che estenda `forms.Form`, che si vuole fare riempire. Quindi, sovrascrivere il metodo `ConAutorizzazioni.autorizzazione_concessa_modulo` in modo tale che ritorni **la classe** (e NON una istanza) del modulo.
+
+Ad esempio, creando il modulo `ModuloConcediEstensione`, si puo' quindi definire il seguente metodo:
+```python
+  def autorizzazione_concessa_modulo(self):
+    from base.forms import ModuloConcediEstensione
+    return ModuloConcediEstensione
+```
+
+Nel caso la richiesta venga accetatta, sara' possibile ottenere i dati compilati dal modulo validato all'interno del corpo del metodo `autorizzazione_concessa`, attraverso il parametro `modulo`.
+
 
 ### Filtrare per stato
 
