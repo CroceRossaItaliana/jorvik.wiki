@@ -27,6 +27,9 @@ Questa pagina serve per illustrare il funzionamento della libreria `Zip` in Jor
      presso {{ estensione.destinazione.nome }} il giorno {{ estensione.creazione }}.</p>
 
 {% endblock %}
+```
+
+
 ```python
 
 @pagina_privata
