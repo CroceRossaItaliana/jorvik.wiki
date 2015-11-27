@@ -9,6 +9,7 @@
 * Moduli di Gaia
   * **File**
     * [Archivi ZIP](https://github.com/CroceRossaItaliana/jorvik/wiki/File:-ZIP)
+    * [File PDF](https://github.com/CroceRossaItaliana/jorvik/wiki/File:-PDF)
   * **[Posta/E-mail](https://github.com/CroceRossaItaliana/jorvik/wiki/Posta:-Inviare-una-e-mail)**
   * **[Locazione](https://github.com/CroceRossaItaliana/jorvik/wiki/Locazione)** (ex GeoEntita)
   * **[Commenti](https://github.com/CroceRossaItaliana/jorvik/wiki/Commenti)**
