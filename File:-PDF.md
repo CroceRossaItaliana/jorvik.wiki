@@ -6,7 +6,7 @@ Questa pagina serve per illustrare il funzionamento della libreria `Zip` in Jor
   * **Costruttore**. La classe `PDF` estende Allegato. Per scelta di progettazione, ogni Allegato deve essere associato ad un oggetto qualsiasi (un qualsiasi modello).
     * Se il file non ha motivo di permanere o non e' correlato a nessun oggetto, e' possibile associarlo all'utente che ha creato il file. es. `z = PDF(oggetto=me)`.
     * Se il file e' un allegato ad un oggetto, esempio un oggetto `Attivita` di nome `att`, si puo' usarere `p = PDF(oggetto=att)` per un allegato a una attivita'. Questo sara' automaticamente ottenibile da `att.allegati`.
-  * `Zip.genera_e_salva(nome, scadenza, corpo, modello, orientamento, formato)` genera il PDF e salva il documento come `Allegato`.
+  * `PDF.genera_e_salva(nome, scadenza, corpo, modello, orientamento, formato)` genera il PDF e salva il documento come `Allegato`.
     * `nome` e' il nome del document PDF (per uso come allegato). Se non specificato, `File.pdf`.
     * `scadenza` e' un timestamp per la scadenza del file. Se non specificato, `domani()` viene usato.
     * `corpo` e' un dizionario che contiene le sostituzioni da fare nel template del PDF.
