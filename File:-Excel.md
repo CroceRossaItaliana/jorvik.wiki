@@ -7,6 +7,7 @@ Un esempio vale piu' di mille parole (specialmente se espone tutti i metodi).
 
 ```python
 from base.files import Excel, FoglioExcel
+from datetime import date, datetime
 
 @pagina_privata
 def utente_scarica_excel(request, me):
@@ -16,13 +17,13 @@ def utente_scarica_excel(request, me):
     # Crea il primo foglio di lavoro
     f1 = FoglioExcel(
         nome="Foglio di lavoro n. 1", 
-        intestazione=["Nome", "Cognome"]
+        intestazione=["Nome", "Cognome", "Data di nascita"]
     )
 
     # Popola il primo foglio
-    f1.aggiungi_riga("Mario", "Rossi")
-    f1.aggiungi_riga("Stefano", "Principato")
-    f1.aggiungi_riga("Luigi", "Bianchi")
+    f1.aggiungi_riga("Mario", "Rossi", date(1994, 08, 19))         # Anche `date`...
+    f1.aggiungi_riga("Stefano", "Principato", date(1984, 08, 19))  # ...o `datetime`
+    f1.aggiungi_riga("Luigi", "Bianchi", date(1944, 08, 19))
 
     # Aggiungi il foglio al documento
     doc.aggiungi_foglio(f1)
