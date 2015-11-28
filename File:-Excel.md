@@ -3,6 +3,7 @@ Questa pagina serve per illustrare il funzionamento della libreria `Excel` in J
 
 ## Classe `Excel` (da `base.files`) ##
 
+Un esempio vale piu' di mille parole (specialmente se espone tutti i metodi).
 
 ```python
 from base.files import Excel, FoglioExcel
