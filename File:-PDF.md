@@ -1,4 +1,4 @@
-Questa pagina serve per illustrare il funzionamento della libreria `Zip` in Jorvik.
+Questa pagina serve per illustrare il funzionamento della libreria `PDF` in Jorvik.
 
 
 ## Classe `PDF` (da `base.files`) ##
