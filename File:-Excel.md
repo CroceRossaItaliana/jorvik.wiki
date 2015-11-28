@@ -21,9 +21,9 @@ def utente_scarica_excel(request, me):
     )
 
     # Popola il primo foglio
-    f1.aggiungi_riga("Mario", "Rossi", date(1994, 08, 19))         # Anche `date`...
-    f1.aggiungi_riga("Stefano", "Principato", date(1984, 08, 19))  # ...o `datetime`
-    f1.aggiungi_riga("Luigi", "Bianchi", date(1944, 08, 19))
+    f1.aggiungi_riga("Mario", "Rossi", date(1994, 8, 19))         # Anche `date`...
+    f1.aggiungi_riga("Stefano", "Principato", date(1984, 8, 19))  # ...o `datetime`
+    f1.aggiungi_riga("Luigi", "Bianchi", date(1944, 8, 19))
 
     # Aggiungi il foglio al documento
     doc.aggiungi_foglio(f1)
