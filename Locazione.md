@@ -59,3 +59,18 @@ Un solo parametro e' richiesto, **km**, la distanza in km dall'oggetto.
 Viene ritornato un QuerySet contenente gli oggetti Locazione filtrati per vicinanza.
 **TODO**: orinare per vicinanza.
 
+
+### Modifica della locazione (template tag)
+
+Per mostrare un pannello di modifica della locazione, e' possibile utilizzare il tag `localizzatore`.
+
+```html
+
+Es. 1:
+{% localizzatore attivita %}
+
+Es. 2:
+{% localizzatore attivita continua_url="/modifica/prossimo/step/" %}
+<!-- In questo caso mostra pulsante "Continua", utile per wizard. -->
+```
+
