@@ -1,5 +1,7 @@
 # Indice dei contenuti
 
+Schema riassuntivo: https://gist.github.com/AlfioEmanueleFresta/832b210c0cdccd336ab1
+
 **E' estremamente importante tenere questo documento aggiornato.**
 
 * Elenco Costanti
