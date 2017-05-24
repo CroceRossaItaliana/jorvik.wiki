@@ -300,13 +300,13 @@ def us_scheda_socio(request, me):
 ## Creare una nuova Delega (ie. Ruolo)
 
   1. In `anagrafica/permessi/applicazioni.py`
-    i. Creare una costante ed assegnarvi un valore di due caratteri, es. 
+    1. Creare una costante ed assegnarvi un valore di due caratteri, es. 
 
         ```python
         UFFICIO_SOCI = 'US'
         ```
 
-    ii. Assegnare un nome alla delega creata, modificando `PERMESSI_NOMI`, es.
+    2. Assegnare un nome alla delega creata, modificando `PERMESSI_NOMI`, es.
 
         ```python
         PERMESSI_NOMI = (
@@ -315,7 +315,7 @@ def us_scheda_socio(request, me):
         )
         ```
 
-    iii. Assegnare [uno slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug), modificando `APPLICAZIONI_SLUG`, es.
+    3. Assegnare [uno slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug), modificando `APPLICAZIONI_SLUG`, es.
 
         ```python
         APPLICAZIONI_SLUG = (
@@ -325,7 +325,7 @@ def us_scheda_socio(request, me):
         ```
 
   2. In `anagrafica/permessi/costanti.py`
-    i. Assegnare una tipo di oggetto alla Delega. Ad esempio, si è delegati Ufficio Soci di una Sede (Comitato). In modo diverso, ad esempio, si è referenti di una Attività. Es.
+    1. Assegnare una tipo di oggetto alla Delega. Ad esempio, si è delegati Ufficio Soci di una Sede (Comitato). In modo diverso, ad esempio, si è referenti di una Attività. Es.
 
         ```python
         DELEGHE_OGGETTI = (
