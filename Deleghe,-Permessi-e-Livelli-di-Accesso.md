@@ -295,18 +295,18 @@ def us_scheda_socio(request, me):
 
 ***
 
-# Guide creazine Deleghe e Permessi
+# Guide creazione Deleghe e Permessi
 
 ## Creare una nuova Delega (ie. Ruolo)
 
   1. In `anagrafica/permessi/applicazioni.py`
-    1. Creare una costante ed assegnarvi un valore di due caratteri, es. 
+     1. Creare una costante ed assegnarvi un valore di due caratteri, es. 
 
         ```python
         UFFICIO_SOCI = 'US'
         ```
 
-    2. Assegnare un nome alla delega creata, modificando `PERMESSI_NOMI`, es.
+     2. Assegnare un nome alla delega creata, modificando `PERMESSI_NOMI`, es.
 
         ```python
         PERMESSI_NOMI = (
@@ -315,7 +315,7 @@ def us_scheda_socio(request, me):
         )
         ```
 
-    3. Assegnare [uno slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug), modificando `APPLICAZIONI_SLUG`, es.
+     3. Assegnare [uno slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug), modificando `APPLICAZIONI_SLUG`, es.
 
         ```python
         APPLICAZIONI_SLUG = (
@@ -325,7 +325,7 @@ def us_scheda_socio(request, me):
         ```
 
   2. In `anagrafica/permessi/costanti.py`
-    1. Assegnare una tipo di oggetto alla Delega. Ad esempio, si è delegati Ufficio Soci di una Sede (Comitato). In modo diverso, ad esempio, si è referenti di una Attività. Es.
+     1. Assegnare una tipo di oggetto alla Delega. Ad esempio, si è delegati Ufficio Soci di una Sede (Comitato). In modo diverso, ad esempio, si è referenti di una Attività. Es.
 
         ```python
         DELEGHE_OGGETTI = (
@@ -338,7 +338,7 @@ def us_scheda_socio(request, me):
         ```
 
   3. In `anagrafica/permessi/funzioni.py`
-    i. Creare una funzione che restituisca i permessi che scaturiscono dalla delega creata. Es.
+     1. Creare una funzione che restituisca i permessi che scaturiscono dalla delega creata. Es.
 
         ```python
         def permessi_ufficio_soci(sede):
@@ -365,7 +365,8 @@ def us_scheda_socio(request, me):
           * La lista deve essere elencata **in ordine** dal permesso più vasto a quello più restrittivo.
         * Gli import dei modelli necessari deve essere fatto **internamente** alla funzione, piuttosto che in testa al file (per evitare referenze circolari).
         * **IMPORTANTE** La funzione **non deve effettuare operazioni sul database (hit)**, ma ritornare solo oggetti QuerySet che non sono ancora stati elaborati. Altrimenti, le performance dell'intero sistema potrebbero essere seriamente compromesse.
-    ii. Aggiungere la funzione a `PERMESSI_FUNZIONI` per la relativa Delega creata. Es.
+     
+     2. Aggiungere la funzione a `PERMESSI_FUNZIONI` per la relativa Delega creata. Es.
 
         ```python
         PERMESSI_FUNZIONI = (
@@ -383,13 +384,13 @@ def us_scheda_socio(request, me):
 Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`) ed assegnarvi dei relativi livelli di permesso su degli oggetti in Jorvik.
 
   1. In `anagrafica/permessi/costanti.py`
-    i. Creare una costante di permesso ed assegnarvi lo stesso nome come stringa, per valore, es. 
+     1. Creare una costante di permesso ed assegnarvi lo stesso nome come stringa, per valore, es. 
 
         ```python
         ELENCHI_SOCI = "ELENCHI_SOCI"
         ```
 
-    ii. Aggiungere la tipologia di QuerySet di input per i permessi in `PERMESSI_OGGETTI`. Ad esempio, `ELENCHI_SOCI` agisce su un elenco di Sedi (Comitati) per i quali si hanno i permessi di gestire gli elenchi. Al contrario, `GESTIONE_ATTIVITA` agisce direttamente su un elenco di attività che si possono gestire.
+     2. Aggiungere la tipologia di QuerySet di input per i permessi in `PERMESSI_OGGETTI`. Ad esempio, `ELENCHI_SOCI` agisce su un elenco di Sedi (Comitati) per i quali si hanno i permessi di gestire gli elenchi. Al contrario, `GESTIONE_ATTIVITA` agisce direttamente su un elenco di attività che si possono gestire.
 
         ```python
         PERMESSI_OGGETTI = (
@@ -402,7 +403,7 @@ Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`)
         ```
 
   2. In `anagrafica/permessi/espansioni.py`
-    i. Creare una funzione che restituisca i livelli di permesso che scaturiscono dal permesso creato. Es.
+     1. Creare una funzione che restituisca i livelli di permesso che scaturiscono dal permesso creato. Es.
 
         ```python
         def espandi_elenchi_soci(qs_sedi, al_giorno=date.today()):
