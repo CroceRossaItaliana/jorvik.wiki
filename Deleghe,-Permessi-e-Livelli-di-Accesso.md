@@ -315,15 +315,6 @@ def us_scheda_socio(request, me):
         )
         ```
 
-     3. Assegnare [uno slug](https://en.wikipedia.org/wiki/Semantic_URL#Slug), modificando `APPLICAZIONI_SLUG`, es.
-
-        ```python
-        APPLICAZIONI_SLUG = (
-          ...,
-          (UFFICIO_SOCI,    "ufficio-soci"),
-        )
-        ```
-
   2. In `anagrafica/permessi/costanti.py`
      1. Assegnare una tipo di oggetto alla Delega. Ad esempio, si è delegati Ufficio Soci di una Sede (Comitato). In modo diverso, ad esempio, si è referenti di una Attività. Es.
 
@@ -375,7 +366,11 @@ def us_scheda_socio(request, me):
                                                        #  sopra creata, SENZA parantesi o argomenti. 
         )
         ```
-  4. **Finito**. Verificarne il funzionamento. 
+  4. In `anagrafica/viste.py`
+     1. Aggiungere la nuova delega alla lista `deleghe_da_processare` della vista `presidente_checklist`
+     2. Aggiungere una sezione per la nuova delega nella funzione `_presidente_sede_ruoli`
+
+  5. **Finito**. Verificarne il funzionamento. 
     * Se adeguato, creare un test in `anagrafica/tests.py`.
 
 
@@ -418,7 +413,9 @@ Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`)
             ]
         ```
 
-      Notasi che:
+     2. Aggiungere la voce relativa al dizionario `ESPANDI_PERMESSI`
+
+     Notasi che:
         * La funzione deve aver nome di tipo `espandi_{nome_permesso}` 
         * La funzione **accetta esattamente due parametri**. 
           * Il primo è il **QuerySet** contenente gli oggetti sui quali si ha il permesso. In questo esempio, è l'elenco delle Sedi per le quali si ha il permesso di ELENCO_SOCI. Questo parametro è un oggetto queryset del modello specificato al punto (1.2).
@@ -432,5 +429,6 @@ Seguendo questi punti è possibile creare un nuovo permesso (es. `ELENCHI_SOCI`)
           * La lista deve essere elencata **in ordine** dal livello più vasto (in termine di numeri di oggetti aspettati) a quello più restrittivo, per motivi di performance.
         * Gli import dei modelli necessari deve essere fatto **internamente** alla funzione, piuttosto che in testa al file (per evitare referenze circolari).
         * **IMPORTANTE** La funzione **non deve effettuare operazioni sul database (hit)**, ma ritornare solo oggetti QuerySet che non sono ancora stati elaborati. Altrimenti, le performance dell'intero sistema potrebbero essere seriamente compromesse.
+
   3. **Finito**. Verificarne il funzionamento. 
     * Se adeguato, creare un test in `anagrafica/tests.py`.
