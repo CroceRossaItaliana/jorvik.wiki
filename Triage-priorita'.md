@@ -11,43 +11,44 @@
 
 **Molto bassa**
 
-Lorem ipsum dolor sit amet.
+TBC
 
 **Bassa**
 
-Lorem ipsum dolor sit amet.
+TBC
 
 **Media**
 
-Lorem ipsum dolor sit amet.
+Possibili ripercussioni legali a lungo termine;
 
 **Alta**
 
-Lorem ipsum dolor sit amet.
+Ripercussioni legali immediate o gravi; Perdita o corruzione rimediabile di dati; Disservizio a breve termine (fino a 24 ore); 
+
 
 **Molto alta**
 
-Lorem ipsum dolor sit amet.
+Ripercussioni legali immediate e gravi; Rischio credibile alla sicurezza personale; Perdita o corruzione irrimediabile di dati; Disservizio a lungo termine (oltre 24 ore); 
 
 
 ## Probabilita'
 
 **Molto bassa**
 
-Lorem ipsum dolor sit amet.
+Che affligge un utente, o un sottoinsieme molto ristretto di utenti, difficilmente riproducibile.
 
 **Bassa**
 
-Lorem ipsum dolor sit amet.
+TBC
 
 **Media**
 
-Lorem ipsum dolor sit amet.
+TBC
 
 **Alta**
 
-Lorem ipsum dolor sit amet.
+Che affligge tutti gli utenti con significativa frequenza; Che affligge una parte significativa degli utenti almeno una volta per visita all'applicativo.
 
 **Molto alta**
 
-Lorem ipsum dolor sit amet.
+Che affligge tutti gli utenti, almeno una volta per visita all'applicativo.
