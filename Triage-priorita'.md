@@ -1,3 +1,9 @@
+## Tabella per il calcolo della priorita' delle segnalazioni (*risk management*)
+
+La tabella e' da utilizzarsi come strumento per l'analisi del rischio e la conseguente prioritizzazione (*triage*) delle segnalazioni tecniche pervenute.
+
+Le colonne rappresentano la probabilita' che l'evento negativo accada; le righe rappresentano la stima della criticita' della situazione che viene a crearsi. Le due sezioni successive alla tabella contengono delle definizioni utili al determinare il livello dei due fattori utili alla determinazione del rischio.
+
 | Consequenza / Probabilita' 	| Molto bassa 	| Bassa 	| Media   	| Alta    	| Molto alta 	|
 |----------------------------	|-------------	|-------	|---------	|---------	|------------	|
 | Molto bassa                	| 0           	| 0     	| 1       	| 2       	| 2          	|
