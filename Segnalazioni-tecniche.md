@@ -32,5 +32,24 @@ Ogni segnalazione puo' assumere, secondo il diagramma sopra, uno seguente degli 
 
 # Aprire una segnalazione tecnica
 
-**Nota bene**: Solo il personale tecnico dovrebbe 
+1. [Accedi](https://jira.sviluppo-gaia.ovh/login.jsp?os_destination=%2Fsecure%2FMyJiraHome.jspa), o [crea un account](https://jira.sviluppo-gaia.ovh/secure/Signup!default.jspa). **GitHub**: Se hai un account GitHub che hai usato in passato per gli issue, il tuo account e' stato creato automaticamente. [Recupera la password](https://jira.sviluppo-gaia.ovh/secure/ForgotLoginDetails.jspa), utilizzando lo stesso username di GitHub, per utilizzare il tuo account.
+2. Clicca su [Crea una segnalazione](https://jira.sviluppo-gaia.ovh/secure/CreateIssue!default.jspa)
+3. Compila i dettagli della segnalazione che vuoi aprire,
+    * **Issue Type** / **Tipo Segnalazione**:
+      * **Improvement** / **Miglioramento**: modifiche o creazione di testi, funzionalita' gia' esistenti e funzionanti,
+      * **Bug**: sospetto malfunzionamento,
+      * **New Feature**: sviluppo di nuova funzionalita',
+      * **Task**: scrittura di documenti, meeting, altri compiti,
+      * **Epic**: macro-obiettivo che dovra' essere scomposto in futuro.
+    * **Summary** / **Sommario**: Titolo breve per la segnalazione. Cerca di essere quanto piu' conciso ed esplicativo possibile. Il sommario dovrebbe dare una idea al volo del contenuto della segnalazione, ma non perdersi in dettagli. 
+      * Buoni esempi: "Corsi base: impossible iscrivere volontario dimesso", "Permessi: US di unità locale principale vede richieste di tutto il comitato";
+      * Cattivi esempi: "[provvedimento] errore email", "errore 500", "problema".
+    * **Component(s)** / **Componente/i**: Seleziona, dal menu a tendina, uno o piu' componenti software correlati alla problematica. Se in dubbio, lascia vuoto.
+    * **Priority** / **Priorita'**: La priorita' deve essere scelta facendo riferimento alla [tabella di Triage](https://github.com/CroceRossaItaliana/jorvik/wiki/Triage). Se non hai abbastanza tempo, o informazioni, per effettuare il triage, scegli **Low**: un altro membro della squadra fara' il triage per te.
+    * **Description** / **Descrizione**: Descrivi, quanto piu' dettagliatamente possibile, il problema riscontrato. Se possibile, includi dei passaggi per riprodurre il malfunzionamento. Se la richiesta e' relativa a uno o piu' ticket di supporto, inserisci i riferimenti utili (es. codici dei ticket), facendo attenzione a non includere informazioni personali o riconducibili specifiche utenze.
+    * **Attachment** / **Allegato**: Se applicabile, inserisci uno o piu' allegati utili alla risoluzione della problematica, come screenshot o regolamenti.
+    * Non riempire alcuno degli altri campi.
+
+**Nota**: Le segnalazioni tecniche *non* sono uno strumento per ottenere supporto. Solo il personale tecnico, come gli sviluppatori e il personale di supporto dovrebbero utilizzare JIRA per aprire segnalazioni. Tutte le segnalazioni aperte per ottenere supporto verranno chiuse.
+
 
