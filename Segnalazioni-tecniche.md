@@ -2,7 +2,7 @@ Il sistema di gestione delle segnalazioni tecniche utilizzato dal Progetto Gaia 
 
 **https://jira.sviluppo-gaia.ovh/**
 
-Lo strumento gestisce anche il processo di sviluppo Agile del Progetto. Questo include sprint in lavorazione e backlog.
+Lo strumento gestisce anche il processo di sviluppo Agile del Progetto. Questo include sprint in lavorazione e backlog. (*coming soon*)
 
 ## Esplorare le segnalazioni aperte 
 
@@ -53,3 +53,13 @@ Ogni segnalazione puo' assumere, secondo il diagramma sopra, uno seguente degli 
 **Nota**: Le segnalazioni tecniche *non* sono uno strumento per ottenere supporto. Solo il personale tecnico, come gli sviluppatori e il personale di supporto dovrebbero utilizzare JIRA per aprire segnalazioni. Tutte le segnalazioni aperte per ottenere supporto verranno chiuse.
 
 
+# Agile
+
+## Sprint in corso
+
+TBC
+
+
+## Backlog
+
+TBC
