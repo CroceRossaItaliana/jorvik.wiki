@@ -17,15 +17,15 @@ Le colonne rappresentano la probabilita' che l'evento negativo accada; le righe 
 
 **Molto bassa**
 
-TBC
+Nessuna conseguenza rilevabile;
 
 **Bassa**
 
-TBC
+Conseguenze di bassa rilevanza; Minori rallentamenti (<1s per pagina); Minori peggioramenti all'esperienza utente; 
 
 **Media**
 
-Possibili ripercussioni legali a lungo termine;
+Possibili ripercussioni legali a lungo termine; Rallentamenti (1-4s per pagina); Peggioramenti all'esperienza utente;
 
 **Alta**
 
