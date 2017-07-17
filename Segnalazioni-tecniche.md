@@ -29,3 +29,8 @@ Ogni segnalazione puo' assumere, secondo il diagramma sopra, uno seguente degli 
 * **Closed** / **Chiusa**: la segnalazione e' considerata conclusa e la risoluzione e' corretta. Le segnalazioni chiuse possono essere riaperte.
 * **In review** / **In revisione**: la segnalazione ha prodotto una modifica al codice, che e' in fase di revisione dai membri della squadra del Progetto Gaia.
 
+
+# Aprire una segnalazione tecnica
+
+**Nota bene**: Solo il personale tecnico dovrebbe 
+
