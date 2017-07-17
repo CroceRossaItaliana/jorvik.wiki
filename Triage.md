@@ -6,11 +6,11 @@ Le colonne rappresentano la probabilita' che l'evento negativo accada; le righe 
 
 | *Conseguenza / Probabilita'* 	| Molto bassa 	| Bassa 	| Media   	| Alta    	| Molto alta 	|
 |----------------------------	|-------------	|-------	|---------	|---------	|------------	|
-| **Molto bassa**                	| 0           	| 0     	| 1       	| 2       	| 2          	|
-| **Bassa**                      	| 0           	| 1     	| 2       	| 3       	| 3          	|
-| **Media**                      	| 1           	| 2     	| 3       	| 4       	| 4          	|
-| **Alta**                       	| 2           	| 3     	| 4       	| Urgente 	| Urgente    	|
-| **Molto alta**                 	| 3           	| 4     	| Urgente 	| Urgente 	| Urgente    	|
+| **Molto bassa**                	| Lowest           	| Lowest     	| Low       	| Medium       	| 2          	|
+| **Bassa**                      	| Lowest           	| Low     	| Medium       	| High       	| 3          	|
+| **Media**                      	| Low           	| Medium     	| High       	| Very High       	| 4          	|
+| **Alta**                       	| Medium           	| High     	| Very High       	| Urgente 	| Urgent    	|
+| **Molto alta**                 	| High           	| Very High     	| Urgente 	| Urgente 	| Urgent    	|
 
 
 ## Conseguenza
