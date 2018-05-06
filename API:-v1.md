@@ -47,6 +47,24 @@ Il tipo `Sede` si riferisce ad un oggetto JSON con i seguenti attributi [...]
 
 Il tipo `Luogo` si riferisce ad un oggetto JSON con i seguenti attributi [...]
 
+# Errori
+
+In caso di errore, la risposta ricevuta avrà un codice di risposta HTTP diverso da 200 (`200 OK`).
+
+Il corpo della risposta conterrà un oggetto JSON con un singolo attributo, `detail`, contenente una descrizione dell'errore riscontrato. Questa descrizione è una descrizione leggibile per gli umani e può cambiare: per riconoscere un errore in modo programmatico, è fondamentale fare affidamento sul codice di errore HTTP, piuttosto che su questo messaggio.
+
+
+## Permessi mancanti (403)
+
+In caso di mancata autenticazione, o qualora lo *scope* necessario per una richiesta non sia stato concesso dall'utente, Gaia risponderà con un codice di errore HTTP 403 (`403 Not Authorized`).
+
+Il corpo della risposta potrebbe assomigliare al seguente:
+
+```
+{
+  "detail": "Non hai l'autorizzazione per eseguire questa azione."
+}
+```
 
 ***
 
