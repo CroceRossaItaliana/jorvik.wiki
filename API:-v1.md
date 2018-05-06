@@ -35,6 +35,8 @@ La seguente tabella elenca gli *scope* disponibili e la loro descrizione (i dati
 Le API sono REST e utilizzano il formato JSON (JavaScript Object Notation) (come da specifica su [json.org](https://www.json.org/)). Il *Content Type* utilizzato per tutte le risposte è `application/json`.
 
 
+***
+
 # Tipi
 
 ## `Sede`
@@ -44,6 +46,9 @@ Il tipo `Sede` si riferisce ad un oggetto JSON con i seguenti attributi [...]
 ## `Luogo`
 
 Il tipo `Luogo` si riferisce ad un oggetto JSON con i seguenti attributi [...]
+
+
+***
 
 # Metodi
 
