@@ -1,6 +1,7 @@
 # Introduzione
 
-** TBC -- GRANDE DISCLAIMER -- LE API SONO SPERIMENTALI E POTREBBERO CAMBIARE!!!1!!! **
+**⚠️ Nota bene:** Attualmente questa funzionalità è disponibile solo sulle versioni di sviluppo di Gaia, sul branch `oauth`. Queste funzionalità sono sperimentali e come tali, possono cambiare velocemente senza preavviso. Segui questa pagina per aggiornamenti sulla funzionalità.
+
 
 ## Motivazione
 
@@ -12,7 +13,19 @@ Gaia espone delle API ai seguenti scopi:
 
 ## Registrare una applicazione
 
-Per utilizzare le API, è necessario registrare l'applicazione su Gaia. [...]
+Per utilizzare le API, è necessario registrare l'applicazione su Gaia.
+
+E' possibile farlo recandosi all'URL:
+```
+/o/applications/
+```
+
+Cliccando quindi su "New Application" e seguendo le istruzioni per la creazione di una nuova applicazione. Il modulo va compilato come segue:
+* **Name**: Nome dell'applicazione. Questo verrà mostrato all'utente in fase di autorizzazione.
+* **Client id** e **Client secret** sono generati automaticamente. Copia questi valori.
+* **Client type**: **Confidential**.
+* **Authorization grant type**: **Authorization code**.
+* **Redirect uris**: Un elenco di URI accettati per il redirect in seguito all'autorizzazione, uno per riga. Quello primario (che verrà utilizzato quando il Client non specifica alcun URI) deve essere impostato nella prima riga.
 
 ### Requisiti
 
@@ -23,12 +36,26 @@ Requisiti di sicurezza e trattamento dei dati degli utenti [...]
 
 L'autenticazione deve avvenire tramite OAuth 2.0. [...]
 
+* **Auth URL** (indirizzo di autorizzazione):
+  ```
+  /o/authorize
+  ```
+* **Access Token URL** (indirizzo di scambio di token):
+  ```
+  /o/token
+  ```
 
 ## Scope
 
 OAuth 2.0 prevede l'uso di *scope* [...]
 
 La seguente tabella elenca gli *scope* disponibili e la loro descrizione (i dati a cui danno accesso).
+
+| Scope | Descrizione | 
+| ----- | ----------- |
+| `anagrafica_lettura_base`        | Lettura dell'anagrafica di base della persona identificata: ID, nome, cognome e indirizzo email. |
+| `anagrafica_lettura_completa`    | Lettura dell'anagrafica completa della persona identificata: anagrafica completa, più luogo e data di nascita, luogo di residenza, codice fiscale e sesso. |
+| `appartenenze_lettura`           | Lettura delle appartenenze attuali della persona identificata. |
 
 ## Formato richieste
 
