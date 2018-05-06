@@ -83,7 +83,7 @@ Il tipo `Sede` si riferisce una Sede di Croce Rossa Italiana, rappresentata da u
 | Parametro        | Opz.? | Tipo                               | Descrizione |
 | ---------------- | ----- |----------------------------------- | ----------- |
 | `nome`  | No | Stringa | Il nome della Sede. |
-| `estensione`  | [Campo](#campo)  | Stringa | L'estensione della Sede: "N" per Sede Nazionale; "R" per Sede Regionale; "P" per Sede Provinciale; "L" per Sede Locale; "T" per Unità Territoriale.    |
+| `estensione`  | No | [Campo](#campo) | L'estensione della Sede: "N" per Sede Nazionale; "R" per Sede Regionale; "P" per Sede Provinciale; "L" per Sede Locale; "T" per Unità Territoriale.    |
 | `tipo`  | Sì | [Campo](#campo) | Tipo della Sede. "C" per Comitato di Croce Rossa Italiana.  |
 | `locazione`  | Sì | [Luogo](#luogo) | Locazione geografica della Sede.  |
 | `comitato`  | Sì | Stringa | Il Comitato a cui questa sede fa riferimento, nel caso in cui la Sede sia un distaccamento territoriale. Questo campo è sempre presente nel caso `estensione` sia uguale a "T" (Unità Territoriale).  |
