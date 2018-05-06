@@ -68,8 +68,117 @@ Il corpo della risposta potrebbe assomigliare al seguente:
 
 ***
 
+# Prefisso
+
+**Importante**: Tutti i metodi elencati in questa pagina hanno un URL con il seguente prefisso:
+```
+/api/v1/
+```
+
+Ad esempio, per il metodo elencato sotto come `/me/anagrafica/`, è necessario utilizzare il seguente URL:
+```
+https://gaia.cri.it/api/v1/me/anagrafica/
+```
+
+
 # Metodi
 
 Ecco una tabella di tutti i metodi disponibili:
 
 [...]
+
+## GET /me/anagrafica/base/
+
+Questo metodo ottiene le informazioni anagrafiche basilari dell'utente identificato, che possono utilizzare a scopo di autenticazione.
+
+#### Autenticazione
+
+Questa richiesta necessita autenticazione tramite OAuth 2.0.
+
+#### Richiesta
+
+Questa richiesta non necessita di alcun parametro.
+
+#### Scope necessari
+
+- `anagrafica_lettura_base`
+
+
+#### Risposta di esempio
+
+```json
+{
+    "id": 3,
+    "nome_completo": "Douglas Adams",
+    "nome": "Douglas",
+    "cognome": "Adams",
+    "email": "supporto@gaia.cri.it"
+}
+```
+
+## GET /me/anagrafica/completa/
+
+#### Autenticazione
+
+Questa richiesta necessita autenticazione tramite OAuth 2.0.
+
+#### Scope necessari
+
+- `anagrafica_lettura_base`
+- `anagrafica_lettura_completa`
+
+#### Richiesta
+
+Questa richiesta non necessita di alcun parametro.
+
+#### Risposta di esempio
+
+```json
+{
+    "id": 3,
+    "nome_completo": "Douglas Adams",
+    "nome": "Douglas",
+    "cognome": "Adams",
+    "email": "supporto@gaia.cri.it",
+    "luogo_di_nascita": {
+        "comune": "arena po",
+        "stato": "IT"
+    },
+    "luogo_di_residenza": {
+        "comune": "velturno",
+        "stato": "IT",
+        "provicina": "ZZ",
+        "cap": "00100",
+        "indirizzo": "Via prova 34"
+    },
+    "sesso": "F",
+    "codice_fiscale": "DMSDLS71L54A387U"
+}
+```
+
+
+## GET /me/appartenenze/attuali/
+
+#### Autenticazione
+
+Questa richiesta necessita autenticazione tramite OAuth 2.0.
+
+#### Scope necessari
+
+- `anagrafica_lettura_base`
+- `anagrafica_lettura_completa`
+
+#### Richiesta
+
+Questa richiesta non necessita di alcun parametro.
+
+#### Risposta di esempio
+
+```json
+{
+    "nome_completo": "Douglas Adams",
+    "nome": "Douglas",
+    "cognome": "Adams",
+    "email": "supporto@gaia.cri.it"
+}
+```
