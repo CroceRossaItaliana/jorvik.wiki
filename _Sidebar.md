@@ -22,3 +22,16 @@
   * [ConMarcaTemporale](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConMarcaTemporale)
   * [ConAllegati](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConAllegati)
   * [ConAutorizzazioni](https://github.com/CroceRossaItaliana/jorvik/wiki/Mixin#ConAutorizzazioni)
+
+
+### API (v1)
+
+* **[Introduzione](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#introduzione)**
+  * [Registrare una applicazione](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#registrare-una-applicazione)
+  * [Autenticazione](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#autenticazione)
+  * [Scope](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#scope)
+  * [Formato richieste](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#formato-richieste)
+* **[Tipi](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#tipi)** (elenco)
+* **[Errori](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#errori)** (elenco)
+* **[Prefisso](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#prefisso)**
+* **[Metodi](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#metodi)** (elenco)
