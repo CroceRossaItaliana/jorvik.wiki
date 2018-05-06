@@ -10,6 +10,15 @@ Gaia espone delle API ai seguenti scopi:
 - [...] validazione del Comitato di appartenenza;
 - [...] ottenere un elenco aggiornato delle Sedi CRI.
 
+## Registrare una applicazione
+
+Per utilizzare le API, è necessario registrare l'applicazione su Gaia. [...]
+
+### Requisiti
+
+Requisiti di sicurezza e trattamento dei dati degli utenti [...]
+
+
 ## Autenticazione
 
 L'autenticazione deve avvenire tramite OAuth 2.0. [...]
