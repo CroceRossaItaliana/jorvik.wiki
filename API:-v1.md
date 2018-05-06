@@ -1,5 +1,7 @@
 # Introduzione
 
+## ✏️ Questo documento è una bozza!
+
 **⚠️ Nota bene:** Attualmente questa funzionalità è da considerarsi **altamente sperimentale** ed è disponibile solo sulla versione di sviluppo di Gaia, sul branch `oauth`. I contenuti di questa pagina non sono definitivi e sono aperti ai commenti: come tali, possono cambiare velocemente **senza preavviso**. Segui questa pagina per aggiornamenti sulla funzionalità.
 
 
