@@ -90,8 +90,8 @@ Ecco una tabella di tutti i metodi disponibili:
 | Verbo | Metodo                         | Scope                            |
 | ----- | ------                         | -----                            |
 | GET   | [`/me/anagrafica/base/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meanagraficabase)  | `anagrafica_lettura_base`        | 
-| GET   | [`/me/anagrafica/completa/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meanagraficacompleta)     | `anagrafica_lettura_completa`    | 
-| GET   | [`/me/appartenenze/attuali/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meappartenenzeattuali)    | `appartenenze_lettura`           | 
+| GET   | [`/me/anagrafica/completa/`](#get-meanagraficacompleta)     | `anagrafica_lettura_completa`    | 
+| GET   | [`/me/appartenenze/attuali/`](#get-meappartenenzeattuali)    | `appartenenze_lettura`           | 
 
 ## GET /me/anagrafica/base/
 
@@ -104,6 +104,16 @@ Questa richiesta necessita autenticazione tramite OAuth 2.0.
 #### Richiesta
 
 Questa richiesta non necessita di alcun parametro.
+
+#### Risposta
+
+| Parametro        | Opz.? | Tipo                               | Descrizione |
+| ---------------- | ----- |----------------------------------- | ----------- |
+| `id`  | No | Numero | Un numero intero positivo univoco che identifica la persona in Gaia. |
+| `nome_completo`  | No | Stringa | Il nome completo della persona identificata |
+| `nome`  | No | Stringa | Il nome della persone identificata. |
+| `cognome`  | No | Stringa | Il cognome della persone identificata. |
+| `email`  | Sì | Stringa | L'indirizzo email di contatto della persona identificata. |
 
 #### Scope necessari
 
@@ -136,6 +146,21 @@ Questa richiesta necessita autenticazione tramite OAuth 2.0.
 #### Richiesta
 
 Questa richiesta non necessita di alcun parametro.
+
+#### Risposta
+
+| Parametro        | Opz.? | Tipo                               | Descrizione |
+| ---------------- | ----- |----------------------------------- | ----------- |
+| `id`  | No | Numero | Un numero intero positivo univoco che identifica la persona in Gaia. |
+| `nome_completo`  | No | Stringa | Il nome completo della persona identificata |
+| `nome`  | No | Stringa | Il nome della persone identificata. |
+| `cognome`  | No | Stringa | Il cognome della persone identificata. |
+| `email`  | Sì | Stringa | L'indirizzo email di contatto della persona identificata. |
+| `luogo_di_nascita`  | Sì | [Luogo](#luogo) | Luogo di nascita della persona identificata. |
+| `luogo_di_residenza`  | Sì | [Luogo](#luogo) | Luogo di residenza della persona identificata. |
+| `sesso`  | Sì | Stringa | Il sesso della persona identificata. Valori possibili: "M", "F". |
+| `codice_fiscale`  | Sì | Stringa | Il codice fiscale della persona identificata. |
+
 
 #### Risposta di esempio
 
