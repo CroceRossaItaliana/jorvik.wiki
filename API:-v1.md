@@ -1,6 +1,6 @@
 # Introduzione
 
-**⚠️ Nota bene:** Attualmente questa funzionalità è disponibile solo sulle versioni di sviluppo di Gaia, sul branch `oauth`. Queste funzionalità sono sperimentali e come tali, possono cambiare velocemente senza preavviso. Segui questa pagina per aggiornamenti sulla funzionalità.
+**⚠️ Nota bene:** Attualmente questa funzionalità è da considerarsi **altamente sperimentale** ed è disponibile solo sulla versione di sviluppo di Gaia, sul branch `oauth`. I contenuti di questa pagina non sono definitivi e sono aperti ai commenti: come tali, possono cambiare velocemente **senza preavviso**. Segui questa pagina per aggiornamenti sulla funzionalità.
 
 
 ## Motivazione
