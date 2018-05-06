@@ -89,9 +89,9 @@ Ecco una tabella di tutti i metodi disponibili:
 
 | Verbo | Metodo                         | Scope                            |
 | ----- | ------                         | -----                            |
-| GET   | `/me/anagrafica/base/`         | `anagrafica_lettura_base`        | 
-| GET   | `/me/anagrafica/completa/`     | `anagrafica_lettura_completa`    | 
-| GET   | `/me/appartenenze/attuali/`    | `appartenenze_lettura`           | 
+| GET   | [`/me/anagrafica/base/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meanagraficabase)  | `anagrafica_lettura_base`        | 
+| GET   | [`/me/anagrafica/completa/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meanagraficacompleta)     | `anagrafica_lettura_completa`    | 
+| GET   | [`/me/appartenenze/attuali/`](https://github.com/CroceRossaItaliana/jorvik/wiki/API:-v1#get-meappartenenzeattuali)    | `appartenenze_lettura`           | 
 
 ## GET /me/anagrafica/base/
 
