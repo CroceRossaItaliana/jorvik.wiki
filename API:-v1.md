@@ -51,20 +51,20 @@ Il tipo `Campo` è un tipo generico che viene utilizzato per descrivere un attri
 
 ## `Sede`
 
-Il tipo `Sede` si riferisce ad un oggetto JSON con i seguenti attributi [...]
+Il tipo `Sede` si riferisce una Sede di Croce Rossa Italiana, rappresentata da un oggetto JSON con i seguenti attributi:
 
 | Parametro        | Opz.? | Tipo                               | Descrizione |
 | ---------------- | ----- |----------------------------------- | ----------- |
 | `nome`  | No | Stringa | Il nome della Sede. |
-| `estensione`  | No | Campo | Stato espresso in formato a due lettere [ISO 3166-1 alpha 2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (ad es., "IT")  |
-| `via`  | Sì | Stringa | Nome della strada. In caso di più componenti, questi sono separati da virgola.  |
-| `civico`  | Sì | Stringa | Numero civico o nome dell'abitazione ai fini postali.  |
-| `provincia`  | Sì | Stringa | Nome della provincia ai fini postali.  |
-| `cap`  | Sì | Stringa | Codice di avviamento postale (CAP, ZIP o simile).  |
+| `estensione`  | [Campo](#campo)  | Stringa | L'estensione della Sede: "N" per Sede Nazionale; "R" per Sede Regionale; "P" per Sede Provinciale; "L" per Sede Locale; "T" per Unità Territoriale.    |
+| `tipo`  | Sì | [Campo](#campo) | Tipo della Sede. "C" per Comitato di Croce Rossa Italiana.  |
+| `locazione`  | Sì | [Luogo](#luogo) | Locazione geografica della Sede.  |
+| `comitato`  | Sì | Stringa | Il Comitato a cui questa sede fa riferimento, nel caso in cui la Sede sia un distaccamento territoriale. Questo campo è sempre presente nel caso `estensione` sia uguale a "T" (Unità Territoriale).  |
+
 
 ## `Luogo`
 
-Il tipo `Luogo` si riferisce ad un oggetto JSON con i seguenti attributi.
+Il tipo `Luogo` si riferisce ad una località geografica (che può essere un comune, un indirizzo postale specifico, o qualsiasi cosa tra i due), rappresentata da un oggetto JSON con i seguenti attributi:
 
 | Parametro        | Opz.? | Tipo                               | Descrizione |
 | ---------------- | ----- |----------------------------------- | ----------- |
