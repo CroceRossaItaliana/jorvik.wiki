@@ -176,9 +176,37 @@ Questa richiesta non necessita di alcun parametro.
 
 ```json
 {
-    "nome_completo": "Douglas Adams",
-    "nome": "Douglas",
-    "cognome": "Adams",
-    "email": "supporto@gaia.cri.it"
+    "appartenenze": [
+        {
+            "inizio": "2005-08-12T22:45:59.984893",
+            "fine": null,
+            "tipo": {
+                "id": "VO",
+                "descrizione": "Volontario"
+            },
+            "sede": {
+                "nome": "Comitato di Gaia",
+                "estensione": {
+                    "id": "L",
+                    "descrizione": "Sede Locale"
+                },
+                "tipo": {
+                    "id": "C",
+                    "descrizione": "Comitato"
+                },
+                "comitato": {
+                    "nome": "Comitato di Gaia",
+                    "estensione": {
+                        "id": "L",
+                        "descrizione": "Sede Locale"
+                    },
+                    "tipo": {
+                        "id": "C",
+                        "descrizione": "Comitato"
+                    }
+                }
+            }
+        }
+    ]
 }
 ```
