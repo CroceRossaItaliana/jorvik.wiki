@@ -87,6 +87,12 @@ Ecco una tabella di tutti i metodi disponibili:
 
 [...]
 
+| Verbo | Metodo                         | Scope                            |
+| ----- | ------                         | -----                            |
+| GET   | `/me/anagrafica/base/`         | `anagrafica_lettura_base`        | 
+| GET   | `/me/anagrafica/completa/`     | `anagrafica_lettura_completa`    | 
+| GET   | `/me/appartenenze/attuali/`    | `appartenenze_lettura`           | 
+
 ## GET /me/anagrafica/base/
 
 Questo metodo ottiene le informazioni anagrafiche basilari dell'utente identificato, che possono utilizzare a scopo di autenticazione.
