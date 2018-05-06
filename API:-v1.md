@@ -39,13 +39,42 @@ Le API sono REST e utilizzano il formato JSON (JavaScript Object Notation) (come
 
 # Tipi
 
+## `Campo`
+
+Il tipo `Campo` è un tipo generico che viene utilizzato per descrivere un attributo che può avere più valori. Questi valori hanno sia un componente identificativa breve (ad esempio, un codice specifico), che una descrizione leggibile per gli umani. Quando si incontra un attributo di questo tipo, la `descrizione` è da considerare variabile e non dovrebbe essere utilizzata per identificare un valore possibile.
+
+| Parametro        | Opz.? | Tipo                               | Descrizione |
+| ---------------- | ----- |----------------------------------- | ----------- |
+| `id`  | No | Stringa o Numero | Una stringa che può essere utilizzata per identificare e discernere valori diversi. |
+| `descrizione`  | Sì | Stringa | Una descrizione leggibile per questo valore, che può essere mostrata ad un utente (ma non dovrebbe essere utilizzata programmaticamente per discernere valori diversi, in quanto potrebbe variare). |
+
+
 ## `Sede`
 
 Il tipo `Sede` si riferisce ad un oggetto JSON con i seguenti attributi [...]
 
+| Parametro        | Opz.? | Tipo                               | Descrizione |
+| ---------------- | ----- |----------------------------------- | ----------- |
+| `nome`  | No | Stringa | Il nome della Sede. |
+| `estensione`  | No | Campo | Stato espresso in formato a due lettere [ISO 3166-1 alpha 2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (ad es., "IT")  |
+| `via`  | Sì | Stringa | Nome della strada. In caso di più componenti, questi sono separati da virgola.  |
+| `civico`  | Sì | Stringa | Numero civico o nome dell'abitazione ai fini postali.  |
+| `provincia`  | Sì | Stringa | Nome della provincia ai fini postali.  |
+| `cap`  | Sì | Stringa | Codice di avviamento postale (CAP, ZIP o simile).  |
+
 ## `Luogo`
 
-Il tipo `Luogo` si riferisce ad un oggetto JSON con i seguenti attributi [...]
+Il tipo `Luogo` si riferisce ad un oggetto JSON con i seguenti attributi.
+
+| Parametro        | Opz.? | Tipo                               | Descrizione |
+| ---------------- | ----- |----------------------------------- | ----------- |
+| `comune`  | No | Stringa | Il nome del comune (città o città ai fini postali). |
+| `stato`  | No | Stringa | Stato espresso in formato a due lettere [ISO 3166-1 alpha 2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) (ad es., "IT")  |
+| `via`  | Sì | Stringa | Nome della strada. In caso di più componenti, questi sono separati da virgola.  |
+| `civico`  | Sì | Stringa | Numero civico o nome dell'abitazione ai fini postali.  |
+| `provincia`  | Sì | Stringa | Nome della provincia ai fini postali.  |
+| `cap`  | Sì | Stringa | Codice di avviamento postale (CAP, ZIP o simile).  |
+
 
 # Errori
 
