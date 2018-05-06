@@ -60,7 +60,7 @@ In caso di mancata autenticazione, o qualora lo *scope* necessario per una richi
 
 Il corpo della risposta potrebbe assomigliare al seguente:
 
-```
+```json
 {
   "detail": "Non hai l'autorizzazione per eseguire questa azione."
 }
